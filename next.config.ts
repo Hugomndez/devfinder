@@ -5,7 +5,14 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: 'https', hostname: 'avatars.githubusercontent.com' }],
   },
-  logging: { fetches: { fullUrl: true, hmrRefreshes: true } },
+  logging: { fetches: { fullUrl: true, hmrRefreshes: true }, browserToTerminal: true },
+  experimental: {
+    turbopackRustReactCompiler: true,
+    turbopackGc: true,
+    turbopackLazyDynamicImports: true,
+    turbopackPluginRuntimeStrategy: 'forceWorkerThreads',
+    useTypeScriptCli: true,
+  },
 };
 
 export default nextConfig;
