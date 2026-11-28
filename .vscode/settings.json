@@ -9,8 +9,8 @@
   // 🧑‍💻 LANGUAGES — TypeScript
   // ═══════════════════════════════════════════
   // "eslint.workingDirectories": [{ "mode": "auto" }], find oxc similar setting if needed
-  // "js/ts.tsdk.path": "node_modules/typescript",
-  // "js/ts.experimental.useTsgo": true,
+  "js/ts.tsdk.path": "node_modules/typescript",
+  "js/ts.experimental.useTsgo": true,
 
   // ═══════════════════════════════════════════
   // 🧑‍💻 LANGUAGES — OXC
@@ -68,8 +68,7 @@
   "files.exclude": {
     "**/.next": true,
     "**/.next-docs": true,
-    "**/.vercel": true,
-
+    "**/.vercel": true
   },
   "search.exclude": {
     "**/pnpm-lock.yaml": true // committed, not gitignored — everything else is covered by .gitignore (search.useIgnoreFiles)
@@ -83,7 +82,7 @@
     "**/app/**/template.tsx": "${dirname(1)}/${dirname} - template.tsx",
     "**/app/**/default.tsx": "${dirname(1)}/${dirname} - default.tsx",
     "**/app/**/route.ts": "${dirname(1)}/${dirname} - route.ts"
-  },
+  }
 
   // // ═══════════════════════════════════════════
   // // 🔌 INTEGRATIONS — external tooling
