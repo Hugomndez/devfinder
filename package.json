@@ -22,7 +22,15 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "build:analyze": "next experimental-analyze",
+    "start": "next start",
+    "check-types": "tsc --noEmit --checkers 4",
+    "check-types:clean": "tsc --build --clean",
+    "lint": "oxlint ",
+    "lint:fix": "oxlint --fix",
+    "lint:rules": "oxlint --rules",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check"
   },
   "dependencies": {
     "next": "16.4.6",
@@ -33,6 +41,9 @@
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0",
+    "oxlint-tsgolint": "7.0.2009",
     "server-only": "0.0.1",
     "typescript": "6.0.3"
   }

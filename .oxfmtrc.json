@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": ["pnpm-lock.yaml", "AGENTS.md", "CHANGELOG.md"],
+  "trailingComma": "all",
+  "tabWidth": 2,
+  "semi": true,
+  "arrowParens": "always",
+  "singleAttributePerLine": false,
+  "printWidth": 125,
+  "singleQuote": true,
+  "bracketSameLine": true,
+  "quoteProps": "consistent",
+  "sortImports": {
+    "groups": [
+      "builtin",
+      "type-external",
+      { "newlinesBetween": false },
+      "external",
+      { "newlinesBetween": false },
+      ["internal", "subpath"],
+      ["type-parent", "type-sibling", "type-index"],
+      { "newlinesBetween": false },
+      ["parent", "sibling", "index"],
+      "style",
+      "unknown"
+    ]
+  }
+}

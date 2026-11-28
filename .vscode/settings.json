@@ -1,8 +1,98 @@
 {
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "editor.formatOnSave": true,
+  // ═══════════════════════════════════════════
+  // ✍️  EDITOR — core editing behavior
+  // ═══════════════════════════════════════════
+  "editor.wordWrap": "wordWrapColumn",
+  "editor.wordWrapColumn": 100,
+
+  // ═══════════════════════════════════════════
+  // 🧑‍💻 LANGUAGES — TypeScript
+  // ═══════════════════════════════════════════
+  // "eslint.workingDirectories": [{ "mode": "auto" }], find oxc similar setting if needed
+  // "js/ts.tsdk.path": "node_modules/typescript",
+  // "js/ts.experimental.useTsgo": true,
+
+  // ═══════════════════════════════════════════
+  // 🧑‍💻 LANGUAGES — OXC
+  // ═══════════════════════════════════════════
+
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "editor.formatOnSave": false, // disable default behavior
+  "editor.formatOnSaveMode": "file", // tell oxfmt to format the whole file, not only the modified lines
   "editor.codeActionsOnSave": {
-    "source.fixAll": "explicit",
-    "source.organizeImports": "explicit"
-  }
+    "source.organizeImports": "explicit",
+    "source.format.oxc": "always", // run formatter first
+    "source.fixAll.oxc": "always" // run lint fixes after
+  },
+  "oxc.typeAware": true,
+
+  "[javascript]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[css]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[github-actions-workflow]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[yaml]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[html]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+
+  // ═══════════════════════════════════════════
+  // 📦 PROJECT TOOLING
+  // ═══════════════════════════════════════════
+  "npm.packageManager": "pnpm",
+
+  // ═══════════════════════════════════════════
+  // 🗂️  WORKBENCH — visibility & navigation
+  // ═══════════════════════════════════════════
+  "files.exclude": {
+    "**/.next": true,
+    "**/.next-docs": true,
+    "**/.vercel": true,
+
+  },
+  "search.exclude": {
+    "**/pnpm-lock.yaml": true // committed, not gitignored — everything else is covered by .gitignore (search.useIgnoreFiles)
+  },
+  "workbench.editor.customLabels.patterns": {
+    "**/app/**/page.tsx": "${dirname(1)}/${dirname} - page.tsx",
+    "**/app/**/layout.tsx": "${dirname(1)}/${dirname} - layout.tsx",
+    "**/app/**/loading.tsx": "${dirname(1)}/${dirname} - loading.tsx",
+    "**/app/**/error.tsx": "${dirname(1)}/${dirname} - error.tsx",
+    "**/app/**/not-found.tsx": "${dirname(1)}/${dirname} - not-found.tsx",
+    "**/app/**/template.tsx": "${dirname(1)}/${dirname} - template.tsx",
+    "**/app/**/default.tsx": "${dirname(1)}/${dirname} - default.tsx",
+    "**/app/**/route.ts": "${dirname(1)}/${dirname} - route.ts"
+  },
+
+  // // ═══════════════════════════════════════════
+  // // 🔌 INTEGRATIONS — external tooling
+  // // ═══════════════════════════════════════════
+  // "github-actions.workflows.pinned.workflows": [
+  //   ".github/workflows/playwright.yml",
+  //   ".github/workflows/lighthouse.yml",
+  //   ".github/workflows/release-please.yml"
+  // ],
+  // // Read MCP servers from workspace-root .mcp.json (portable `mcpServers` standard)
+  // "chat.mcp.workspaceRootConfig.enabled": true
 }
