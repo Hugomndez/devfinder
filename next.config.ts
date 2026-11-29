@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   },
   logging: { fetches: { fullUrl: true, hmrRefreshes: true }, browserToTerminal: true },
   experimental: {
+    inlineCss: true,
     turbopackRustReactCompiler: true,
     turbopackGc: true,
     turbopackLazyDynamicImports: true,
