@@ -1,3 +1,12 @@
+type SuccessState = {
+  status: 'success';
+};
+
+type ErrorState = {
+  status: 'error';
+  message: string;
+};
+
 export type GitHubUserProfile = {
   login: string;
   avatar_url: string;
@@ -17,12 +26,3 @@ export type DataResponse = {
   status: 'success' | 'error';
   data: GitHubUserProfile;
 } & (SuccessState | ErrorState);
-
-type SuccessState = {
-  status: 'success';
-};
-
-type ErrorState = {
-  status: 'error';
-  message: string;
-};

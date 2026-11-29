@@ -3,7 +3,7 @@
   // ✍️  EDITOR — core editing behavior
   // ═══════════════════════════════════════════
   "editor.wordWrap": "wordWrapColumn",
-  "editor.wordWrapColumn": 100,
+  "editor.wordWrapColumn": 125,
 
   // ═══════════════════════════════════════════
   // 🧑‍💻 LANGUAGES — TypeScript
@@ -68,6 +68,7 @@
   "files.exclude": {
     "**/.next": true,
     "**/.next-docs": true,
+    "**/next-env.d.ts": true,
     "**/.vercel": true
   },
   "search.exclude": {

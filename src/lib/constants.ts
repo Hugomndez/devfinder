@@ -9,10 +9,12 @@ export const DEFAULT_DATA = {
   company: '@github',
   blog: 'https://github.blog',
   location: 'San Francisco',
+  // oxlint-disable-next-line no-null
   bio: null,
+  // oxlint-disable-next-line no-null
   twitter_username: null,
   public_repos: 8,
-  followers: 11316,
+  followers: 11_316,
   following: 9,
   created_at: '2011-01-25T18:44:36Z',
 };

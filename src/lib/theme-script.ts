@@ -1,16 +1,13 @@
 type ColorScheme = 'light' | 'dark';
 type PreferredThemeMode = 'system' | ColorScheme;
 
-type MetaTagThemeColorType<
-  ForceDefault extends boolean,
-  Mode extends PreferredThemeMode,
-> = ForceDefault extends true
+type MetaTagThemeColorType<ForceDefault extends boolean, Mode extends PreferredThemeMode> = ForceDefault extends true
   ? Mode extends ColorScheme
     ? string
     : Record<ColorScheme, string>
   : Record<ColorScheme, string>;
 
-interface Config<ForceDefault extends boolean, Mode extends PreferredThemeMode> {
+type Config<ForceDefault extends boolean, Mode extends PreferredThemeMode> = {
   defaultColorSchemeMode: Mode;
   forceDefault: ForceDefault;
   attribute: `data-${string}`;
@@ -18,9 +15,10 @@ interface Config<ForceDefault extends boolean, Mode extends PreferredThemeMode> 
   storageKey: string;
   enableColorScheme: boolean;
   metaTagThemeColor: MetaTagThemeColorType<ForceDefault, Mode>;
-}
+};
 
 declare global {
+  // oxlint-disable-next-line typescript/consistent-type-definitions
   interface Window {
     __theme: {
       getValue: () => ColorScheme;
@@ -39,25 +37,31 @@ declare global {
  */
 
 export function createConfig<ForceDefault extends boolean, Mode extends PreferredThemeMode>(
-  config: Config<ForceDefault, Mode>
+  config: Config<ForceDefault, Mode>,
 ): Config<ForceDefault, Mode> {
   return config;
 }
 
 export function script<ForceDefault extends boolean, Mode extends PreferredThemeMode>(
-  config: Config<ForceDefault, Mode>
+  config: Config<ForceDefault, Mode>,
 ): void {
   'use strict';
 
   try {
+    // oxlint-disable-next-line init-declarations
     let currentColorScheme: ColorScheme;
+    // oxlint-disable-next-line init-declarations
     let preferredThemeMode: PreferredThemeMode;
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const mediaQuery = globalThis.matchMedia('(prefers-color-scheme: dark)');
     const themeUpdateEvent = new Event('theme:change');
 
     function apply(mode: PreferredThemeMode) {
       const resolvedScheme = resolveColorScheme(mode);
-      if (resolvedScheme === currentColorScheme && preferredThemeMode === mode) return;
+
+      if (resolvedScheme === currentColorScheme && preferredThemeMode === mode) {
+        return;
+      }
 
       currentColorScheme = resolvedScheme;
       preferredThemeMode = mode;
@@ -78,14 +82,10 @@ export function script<ForceDefault extends boolean, Mode extends PreferredTheme
     }
 
     function setThemeColorMetaTag(colorScheme: ColorScheme) {
-      const metaTags = document.head.querySelectorAll(
-        'meta[name="theme-color"]'
-      ) as NodeListOf<HTMLMetaElement>;
+      const metaTags = document.head.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]');
 
       const color =
-        typeof config.metaTagThemeColor === 'string'
-          ? config.metaTagThemeColor
-          : config.metaTagThemeColor[colorScheme];
+        typeof config.metaTagThemeColor === 'string' ? config.metaTagThemeColor : config.metaTagThemeColor[colorScheme];
 
       if (metaTags.length === 0) {
         const newMetaTag = document.createElement('meta');
@@ -94,7 +94,11 @@ export function script<ForceDefault extends boolean, Mode extends PreferredTheme
         document.head.appendChild(newMetaTag);
       } else {
         metaTags.forEach((metaTag) => {
-          metaTag.media ? metaTag.remove() : (metaTag.content = color);
+          if (metaTag.media) {
+            metaTag.remove();
+          } else {
+            metaTag.content = color;
+          }
         });
       }
     }
@@ -113,7 +117,7 @@ export function script<ForceDefault extends boolean, Mode extends PreferredTheme
 
     function getPreferredTheme() {
       const value = getStorageAPI().getItem(config.storageKey);
-      return value === 'system' || value === 'light' || value === 'dark' ? value : null;
+      return value === 'system' || value === 'light' || value === 'dark' ? value : undefined;
     }
 
     function getSystemColorScheme() {
@@ -122,7 +126,9 @@ export function script<ForceDefault extends boolean, Mode extends PreferredTheme
 
     function resolvePreferredTheme() {
       const storedMode = getPreferredTheme();
-      if (storedMode) return storedMode;
+      if (storedMode) {
+        return storedMode;
+      }
 
       return config.defaultColorSchemeMode;
     }
@@ -151,8 +157,8 @@ export function script<ForceDefault extends boolean, Mode extends PreferredTheme
       },
     };
 
-    if (!('__theme' in window)) {
-      Object.defineProperty(window, '__theme', {
+    if (!('__theme' in globalThis)) {
+      Object.defineProperty(globalThis, '__theme', {
         value: api,
         writable: false,
         configurable: false,
@@ -160,5 +166,5 @@ export function script<ForceDefault extends boolean, Mode extends PreferredTheme
     }
 
     apply(resolvePreferredTheme());
-  } catch (_) {}
+  } catch {}
 }

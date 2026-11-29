@@ -1,6 +1,6 @@
+import type { DataResponse, GitHubUserProfile } from '@/types';
 import 'server-only';
 
-import type { DataResponse, GitHubUserProfile } from '@/types';
 import { API_URL, DEFAULT_DATA } from './constants';
 
 export default async function fetchGitHubUserProfile(username: string): Promise<DataResponse> {
@@ -15,9 +15,9 @@ export default async function fetchGitHubUserProfile(username: string): Promise<
       return { status: 'error', data: DEFAULT_DATA, message: 'Rate Limited' };
     }
 
-    const rawData = await res.json();
+    const rawData = (await res.json()) as unknown as GitHubUserProfile;
 
-    const data: GitHubUserProfile = {
+    const data = {
       login: rawData.login,
       avatar_url: rawData.avatar_url,
       name: rawData.name,
@@ -30,10 +30,10 @@ export default async function fetchGitHubUserProfile(username: string): Promise<
       followers: rawData.followers,
       following: rawData.following,
       created_at: rawData.created_at,
-    };
+    } satisfies GitHubUserProfile;
 
     return { status: 'success', data };
-  } catch (_) {
+  } catch {
     return {
       status: 'error',
       data: DEFAULT_DATA,
