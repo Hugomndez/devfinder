@@ -7,13 +7,13 @@ import { useState, useTransition } from 'react';
 import styles from './search-form.module.css';
 
 type Props = {
-  showErrorMessage: boolean;
-  errorMessage: string;
+  showErrorMessage?: boolean;
+  errorMessage?: string;
 };
 
 const initialState = { username: '' };
 
-const SearchForm = (props: Props) => {
+const SearchForm = ({ showErrorMessage, errorMessage }: Props) => {
   const [formState, setFormState] = useState(initialState);
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
@@ -46,7 +46,7 @@ const SearchForm = (props: Props) => {
         required
       />
       <SearchIconSVG />
-      {props.showErrorMessage && <span className={styles.error}>{props.errorMessage}</span>}
+      {showErrorMessage && <span className={styles.error}>{errorMessage}</span>}
       <button type="submit" disabled={isPending}>
         {isPending ? <div className={styles.spinner} /> : 'Search'}
       </button>

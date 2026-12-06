@@ -51,6 +51,7 @@
     // react-perf: error -> off downgrade handled by react compiler optimizations //
     "react-perf/jsx-no-new-function-as-prop": "off",
     "react-perf/jsx-no-new-object-as-prop": "off",
+    "react-perf/jsx-no-jsx-as-prop": "off",
     // End of react-perf //
 
     // ESLint core: off-by-default rules turned on //
